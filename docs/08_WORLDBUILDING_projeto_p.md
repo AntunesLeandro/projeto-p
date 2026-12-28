@@ -31,7 +31,7 @@
 ## 4. Estética, Atmosfera e Passagem de Tempo
 * **O Sublime nas Alturas:** A atmosfera do mundo é marcada pelos ventos fortes das bordas, pelos desfiladeiros e falésias monumentais e pelo mar de nuvens que ora está calmo, ora está tempestuoso, produzindo imagens **sublimes** — ao mesmo tempo encantadoras e aterrorizantes, brutais e lindas.
 * **Impacto Sensorial no MZ:** Utilizar canais `BGS` (sons ambientes de vento constante, trovões distantes) e efeitos climáticos nativos (*Tint Screen* e *Set Weather Effect*) para reforçar a transição entre a calmaria do interior e a vertigem das bordas.
-* **Ciclo de Dia e Noite (`SW_Periodo_Noite`):** A passagem do tempo (acionada pelo sistema de descanso) transforma a paisagem e a relação psicológica e tática dos habitantes com o abismo e o céu:
+* **Ciclo de Dia e Noite (`SW_Night_Time`):** A passagem do tempo (acionada pelo sistema de descanso) transforma a paisagem e a relação psicológica e tática dos habitantes com o abismo e o céu:
   * **Durante o Dia (`OFF`):** A luz revela a vastidão e a beleza imponente das falésias, dos rios internos e do mar de nuvens que contorna o continente; rotas aéreas operam e o comércio das bordas está ativo.
   * **Durante a Noite (`ON`):** A escuridão intensifica o mistério dos astros distantes no firmamento e torna a presença dos ventos cortantes e do vazio nas bordas ainda mais vertiginosa e ameaçadora; guardas ficam mais cautelosos, visibilidade reduz e criaturas noturnas se aproximam das encostas.
 

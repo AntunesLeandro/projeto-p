@@ -10,11 +10,11 @@ O combate do **Projeto P** utiliza o sistema *Turn-Based* clássico nativo do MZ
 * **Inimigos Visíveis no Mapa:** Eventos configurados com rotas de patrulha fixa ou movimentação aleatória delimitada. Não existem encontros aleatórios invisíveis (exceto emboscadas de acampamento).
 * **Campo de Visão Simples:** Cada evento inimigo verifica uma linha reta frontal (3 a 4 *tiles* durante o **Dia**, reduzida para 1 a 2 *tiles* à **Noite**). Se o jogador entrar nessa linha sem sucesso em *Furtividade*, o inimigo inicia perseguição.
 * **Sincronia de Direção (Ataque pelas Costas):** Antes de chamar o comando *Battle Processing*, o evento do inimigo compara a direção do jogador com a sua própria (`Player Facing == Event Facing`):
-  * **Contato Pelas Costas:** Ativa `SW_Ataque_Pelas_Costas = ON`. No Turno 0 da batalha, aplica o estado **Desprevenido** nos inimigos (reduzindo evasão/defesa no Turno 1) e toca som/animação de impacto.
+  * **Contato Pelas Costas:** Ativa `SW_Back_Attack = ON`. No Turno 0 da batalha, aplica o estado **Desprevenido** nos inimigos (reduzindo evasão/defesa no Turno 1) e toca som/animação de impacto.
   * **Contato Frontal (Inimigo alertado):** Combate padrão.
 
 ### Tipos de Dano de Armas
-* **Cortante**, **Perfurante** e **Concussão** são Tipos de Elementos aplicados às armas (ver doc 05).
+* **Cortante** (`Slashing`), **Perfurante** (`Piercing`) e **Concussão** (`Blunt`) são Tipos de Elementos aplicados às armas (ver doc 05).
 
 ### Combos Elementais e Superfícies (Estilo *Divinity: Original Sin 2*)
 > **Em aberto:** a lista final de Estados e combos não foi decidida (`PENDENCIAS.md` A-01). Os itens abaixo são exemplos de referência.
@@ -28,7 +28,7 @@ Emulados nativamente usando **Estados (*States*)** combinados com **Fórmulas Te
   * Aumenta o dano recebido de ataques do elemento *Perfurante* (*Element Rate* no State), usado por **Ladino** e **Arqueiro**.
 
 ### Efeitos Ambientais, Ambiente Interativo e Inspeção Tática
-* **Clima e Sabotagem no Combate:** Ao iniciar a luta, o evento da *Troop* (Turno 0) verifica *Switches* globais de ambiente (`SW_Clima_Chuva`, `SW_Clima_Escuro`, `SW_Sabotagem_Local`) e aplica automaticamente estados ocultos nos combatentes (ex: chuva aplica *Encharcado* em todos; sabotagem prévia via *Demolição* reduz o HP inicial ou a defesa do grupo inimigo).
+* **Clima e Sabotagem no Combate:** Ao iniciar a luta, o evento da *Troop* (Turno 0) verifica *Switches* globais de ambiente (`SW_Weather_Rain`, `SW_Weather_Dark`, `SW_Local_Sabotage`) e aplica automaticamente estados ocultos nos combatentes (ex: chuva aplica *Encharcado* em todos; sabotagem prévia via *Demolição* reduz o HP inicial ou a defesa do grupo inimigo).
 * **Ambiente Interativo em Lutas de Chefe:** Arenas de chefes contêm alvos secundários na *Troop* (ex: *Pilar Instável*, *Braseiro de Óleo*, *Cristal Arcano*) que, ao serem atingidos por habilidades específicas, causam efeitos táticos no chefe (atordoamento, dano elemental em área ou remoção de escudo).
 * **Inspeção Tática (Perícia *Conhecimento*):** Habilidade de custo zero/baixo em batalha (ou interação pré-combate) que exibe em janela de texto as fraquezas elementais, resistências e estado atual do inimigo analisado.
 
@@ -51,7 +51,7 @@ O sistema social do **Projeto P** combina escolha estratégica de personagem com
    * **`[MAT]`** — Argumentação lógica, etiqueta, conhecimento histórico/arcano.
    * **`[LUK]`** — Empatia, intuição de rua, leitura de intenções (*Percepção*).
 2. **Transparência Estilo *Disco Elysium* (Opção B):** O texto da escolha exibe **apenas a tag do atributo** (ex: `[ATK] "Afaste-se antes que eu derrube esta porta."`), mantendo o número da **Classe de Dificuldade (`CD`) oculto** (definido iterativamente no desenvolvimento).
-3. **Seleção Manual de Quem Fala (Opção B2):** Ao escolher uma opção com teste, o *Common Event* `CE_Teste_Dialogo_Manual` abre uma janela perguntando **qual membro ativo da party** conduzirá a fala. Isso permite ao jogador mandar o especialista para maximizar a chance de sucesso **ou** arriscar um "azarão" propositalmente.
+3. **Seleção Manual de Quem Fala (Opção B2):** Ao escolher uma opção com teste, o *Common Event* `CE_Manual_Dialogue_Check` abre uma janela perguntando **qual membro ativo da party** conduzirá a fala. Isso permite ao jogador mandar o especialista para maximizar a chance de sucesso **ou** arriscar um "azarão" propositalmente.
 4. **Feedback Visual e Sonoro:** Toca o efeito sonoro (`SE`) nativo de **rolagem de dados**, calcula `1d20 + (Atributo_Escolhido / 5)` e exibe o resultado destacado na caixa de texto antes de ramificar a cena.
 
 ### Regra de Ouro: Falhas Benéficas (*Fail Forward*)
@@ -64,13 +64,13 @@ O sistema social do **Projeto P** combina escolha estratégica de personagem com
 ---
 
 ## 4. Reatividade do Mundo (Tags, Rotina Dia/Noite e Reputação)
-* **Tags de Classe e Feitos:** Opções de diálogo exclusivas aparecem via *Conditional Branch* quando um arquétipo específico está no grupo (ex: `[Mago]`, `[Ladino]`) ou quando o jogador possui uma *Switch* de feito passado (`SW_Tag_[Feito]`).
+* **Tags de Classe e Feitos:** Opções de diálogo exclusivas aparecem via *Conditional Branch* quando um arquétipo específico está no grupo (ex: `[Mago]`, `[Ladino]`) ou quando o jogador possui uma *Switch* de feito passado (`SW_Tag_[Feat]`).
 * **Rotina Simples de NPCs (2 Estados — Dia vs. Noite):**
-  * Todo NPC relevante possui **2 páginas de evento** controladas pela `0001: SW_Periodo_Noite`:
+  * Todo NPC relevante possui **2 páginas de evento** controladas pela `0001: SW_Night_Time`:
     * *Página 1 (`OFF` — Dia):* Posição de trabalho, comércio aberto, diálogos cotidianos.
     * *Página 2 (`ON` — Noite):* Posição na taverna/residência, lojas fechadas, rumores secretos, guardas sonolentos e NPCs noturnos exclusivos.
-* **Reputação / Disposição Local (`VAR_Reputacao_Local`):**
+* **Reputação / Disposição Local (`VAR_Local_Reputation`):**
   * Aumenta ao ajudar moradores e resolver *quests* de forma construtiva; diminui ao agir com hostilidade, falhar em crimes ou prejudicar a comunidade.
   * Afeta diretamente preços de lojas (via eventos condicionais de compra/venda), disponibilidade de descanso gratuito/descontos na taverna e a atitude inicial de NPCs na vila.
-* **Afinidade de Companheiros (`VAR_Afinidade_[Arquétipo]`):**
-  * Cada decisão importante em *quests* e diálogos soma ou subtrai pontos de afinidade dos 4 companheiros conforme seus valores morais, desbloqueando cenas exclusivas e sinergias durante o **Acampamento**.
+* **Afinidade de Companheiros (`VAR_Affinity_[Archetype]`):**
+  * Cada decisão importante em *quests* e diálogos soma ou subtrai pontos de afinidade dos companheiros recrutados conforme seus valores morais, desbloqueando cenas exclusivas e sinergias durante o **Acampamento**.

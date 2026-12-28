@@ -15,6 +15,7 @@
 
 ## 2. Grupo (Party), Arquétipos e Ficha Base de Personagem
 * **Tamanho do Grupo:** No máximo **4 personagens**: o **protagonista** + até **3 companheiros** recrutados gradualmente.
+* **Companheiros disponíveis na alfa:** 4 (1 Guerreiro, 1 Mago, 1 Ladino e 1 Arqueiro), independentemente da classe do protagonista.
 * **Protagonista:** Criado no início do jogo, com classe, atributos e perícias escolhidos pelo jogador (método em aberto, ver `PENDENCIAS.md` A-04 e A-05).
 * **Arquétipos (classes disponíveis na alfa):** O total de classes do jogo completo está em aberto (`PENDENCIAS.md` A-11); o banco de dados pode conter classes além destas.
   1. **Guerreiro (1 ou 2 Mãos):** Vanguarda física, controle de espaço, quebra de bloqueios e manutenção de armas.
@@ -32,7 +33,7 @@
   * `LUK` (Sorte / Instinto)
 * **Atributos Secundários:** `DEF` (Defesa Física) e `MDF` (Defesa Mágica).
 * **Curva da Alfa:** Níveis **1 a 5** (1 habilidade nova marcante por nível).
-* **Camada Narrativa:** Traço de personalidade, motivação pessoal (*Desejo vs. Necessidade*), variável de **Afinidade** (`VAR_Afinidade_[Arquétipo]`, apenas companheiros) e diálogos exclusivos de acampamento.
+* **Camada Narrativa:** Traço de personalidade, motivação pessoal (*Desejo vs. Necessidade*), variável de **Afinidade** (`VAR_Affinity_[Archetype]`, apenas companheiros) e diálogos exclusivos de acampamento.
 
 ---
 
@@ -63,7 +64,7 @@ As perícias são divididas simetricamente entre os 4 atributos principais para 
 
 ## 4. Sistema Híbrido de Dados (Exploração vs. Combate)
 * **Fora de Combate (Perícias de Campo — Especialista Automático):**
-  * Ao interagir com um obstáculo no mapa, o *Common Event* `CE_Teste_Pericia_Auto` verifica automaticamente qual membro **ativo e vivo na party** possui o maior valor no atributo exigido, toca o efeito sonoro (SE) de dados rolando, gera `1d20` (`Random 1..20`), soma `Atributo / 5` e compara com a Classe de Dificuldade (`CD`).
+  * Ao interagir com um obstáculo no mapa, o *Common Event* `CE_Auto_Skill_Check` verifica automaticamente qual membro **ativo e vivo na party** possui o maior valor no atributo exigido, toca o efeito sonoro (SE) de dados rolando, gera `1d20` (`Random 1..20`), soma `Atributo / 5` e compara com a Classe de Dificuldade (`CD`).
   * **Regra de Design:** Nenhum obstáculo crítico da história principal pode depender de apenas 1 perícia; oferecer sempre pelo menos **2 abordagens alternativas** (ex: *Ladinagem [AGI]* ou *Atletismo [ATK]*).
 * **Dentro de Combate:**
   * O motor matemático nativo do RPG Maker MZ resolve os turnos, utilizando **Taxa de Acerto (%)** e **Variância de Dano (%)** elevadas (`25%–40%`; faixa em aberto, ver `PENDENCIAS.md` A-03) para emular rolagens de dados sem scripts externos.
@@ -72,17 +73,17 @@ As perícias são divididas simetricamente entre os 4 atributos principais para 
 
 ## 5. Sistema de Descanso (Estilo *BG3*) e Ciclo Dia / Noite
 * **Acionamento Ativo:** O jogador decide quando descansar, mediante pagamento de recurso:
-  * **Em Campo Aberto:** Usado a qualquer momento fora de zonas proibidas através do item permanente **"Kit de Acampamento"** (chama `CE_Sistema_Acampamento`). Consome **1 Suprimento** e possui chance de engatilhar uma **emboscada noturna** (reduzida pela perícia *Sobrevivência*).
+  * **Em Campo Aberto:** Usado a qualquer momento fora de zonas proibidas através do item permanente **"Kit de Acampamento"** (chama `CE_Camp_System`). Consome **1 Suprimento** e possui chance de engatilhar uma **emboscada noturna** (reduzida pela perícia *Sobrevivência*).
   * **Em Tavernas (Cidades):** Descanso 100% seguro mediante pagamento em **Ouro**.
 * **Hub de Atividades no Acampamento:** Antes de dormir, o jogador pode realizar ações de gestão:
   1. **Cozinhar e Crafting:** Usar *Ferraria*, *Alquimia*, *Escriba/Encantamento* ou *Artífice* conforme os especialistas presentes e materiais coletados.
-  2. **Conversar com Companheiros:** Diálogos opcionais de fogueira baseados na `VAR_Afinidade_[Arquétipo]` e nos eventos recentes da história.
+  2. **Conversar com Companheiros:** Diálogos opcionais de fogueira baseados na `VAR_Affinity_[Archetype]` e nos eventos recentes da história.
 * **Alternância Automática Dia / Noite:**
-  * Todo descanso inverte a *Switch* global `0001: SW_Periodo_Noite` (`OFF` = Dia -> `ON` = Noite; `ON` = Noite -> `OFF` = Dia) e ajusta a tonalidade de tela (*Tint Screen*) e sons ambientes (*BGS*).
+  * Todo descanso inverte a *Switch* global `0001: SW_Night_Time` (`OFF` = Dia -> `ON` = Noite; `ON` = Noite -> `OFF` = Dia) e ajusta a tonalidade de tela (*Tint Screen*) e sons ambientes (*BGS*).
   * **Impacto Sistêmico:** À noite, o campo de visão dos inimigos no mapa diminui (favorecendo *Furtividade*), mas inimigos mais perigosos patrulham as bordas e os NPCs das cidades assumem sua rotina noturna.
 
 ---
 
 ## 6. Diário de Aventura Investigativo
-* Implementado via item chave permanente **"Diário de Aventura"** (usável no menu, chama `CE_Diario_Investigativo`).
-* Em vez de setas indicando objetivos, o diário exibe dinamicamente apenas as **Pistas** (`SW_Pista_[Nome]`) descobertas pelo grupo através de diálogos, *Percepção* e *Conhecimento*, incentivando o jogador a conectar as informações por conta própria.
+* Implementado via item chave permanente **"Diário de Aventura"** (usável no menu, chama `CE_Investigation_Journal`).
+* Em vez de setas indicando objetivos, o diário exibe dinamicamente apenas as **Pistas** (`SW_Clue_[Name]`) descobertas pelo grupo através de diálogos, *Percepção* e *Conhecimento*, incentivando o jogador a conectar as informações por conta própria.

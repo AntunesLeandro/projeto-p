@@ -8,14 +8,18 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ## [Unreleased]
 
 ### Adicionado
+- **Localização:** Alfa ao menos em inglês; tradução para pt-BR em estudo (`PENDENCIAS.md` A-12).
+- **Pendências:** V-09, A-12 e A-13.
 - **`game/data/`:** Inclusão dos dados do projeto RPG Maker MZ (`*.json`), ainda majoritariamente no padrão da engine.
 - **Tipos de dano:** *Cortante*, *Perfurante* e *Concussão* definidos como Tipos de Elementos, IDs `10` a `12` (`docs/02`, `05`, `07`).
 - **Pendências:** Novos itens V-06 a V-08, N-05 e A-09 a A-11.
 - **`PENDENCIAS.md`:** Registro de decisões validadas, não validadas e em aberto.
 - **Protagonista:** Criado no início do jogo (classe, atributos e perícias); grupo de no máximo 4, com até 3 companheiros.
-- **Taxonomia:** Reservada a switch `0006: SW_Sabotagem_Local`.
+- **Taxonomia:** Reservada a switch `0006: SW_Local_Sabotage`.
 
 ### Alterado
+- **Idioma técnico:** Taxonomia (Switches, Variables, Common Events, mapas e placeholders) e nomes de elementos passam para inglês (`docs/05` a `08`).
+- **Companheiros:** 4 disponíveis na alfa (um por arquétipo), grupo de no máximo 4 (`docs/05`, `06`, `07`, `README.md`, N-05).
 - **Sistema de batalha (`game/data`):** *Side-View* ativado.
 - **Grupo inicial (`game/data`):** Apenas o protagonista.
 - **Armas e atores (`game/data`):** Tipos de dano aplicados às armas padrão (validação final pendente); atores com classes e equipamentos iniciais atualizados.
@@ -29,7 +33,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ### Corrigido
 - **`README.md`:** Passa a citar a CC BY-NC 4.0 (antes falava em "open source"); composição do grupo alinhada.
 - **Crítico (`docs/07`):** Removidos efeitos sem suporte nativo no MZ (crítico garantido por State e dano crítico recebido).
-- **Nomenclatura:** `VAR_Afinidade_[Arquétipo]` e `CE_0001` a `CE_0005` padronizados.
+- **Nomenclatura:** `VAR_Affinity_[Archetype]` e `CE_0001` a `CE_0005` padronizados.
 
 ### Adicionado
 - **Documentação Base (`docs/`):** Adicionados os 8 documentos fundamentais de Game Design, Engenharia RPG Maker MZ (100% nativo), GDD da Alfa (~1h30) e Worldbuilding do **Projeto P**:

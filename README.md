@@ -12,7 +12,7 @@ A civilização prospera sobre imensos platôs continentais de terra firme — r
 
 Crie seu Protagonista e Reúna o Grupo
 
-Você não precisa enfrentar as falésias sozinho. No início do jogo, você cria o protagonista, definindo classe, atributos e perícias. Ao longo da jornada, recrute até três companheiros para formar um grupo de no máximo quatro — entre Guerreiros, Magos, Ladinos e Arqueiros — cada um com motivações próprias, proficiências distintas e papel ativo dentro e fora das batalhas. Arrombe portas maciças, congele rios para criar passagens, desarme armadilhas mortais, decifre runas esquecidas ou rastreie suprimentos na natureza através de uma matriz de 12 perícias ligadas aos atributos do grupo.
+Você não precisa enfrentar as falésias sozinho. No início do jogo, você cria o protagonista, definindo classe, atributos e perícias. Na alfa, há quatro companheiros disponíveis (um de cada arquétipo). Ao longo da jornada, recrute até três para formar um grupo de no máximo quatro — entre Guerreiros, Magos, Ladinos e Arqueiros — cada um com motivações próprias, proficiências distintas e papel ativo dentro e fora das batalhas. Arrombe portas maciças, congele rios para criar passagens, desarme armadilhas mortais, decifre runas esquecidas ou rastreie suprimentos na natureza através de uma matriz de 12 perícias ligadas aos atributos do grupo.
 
 Combate Tático por Turnos e Combos Elementais
 
@@ -33,6 +33,7 @@ Esqueça marcadores automáticos apontando o caminho. Conecte pistas no seu Diá
 STATUS DO DESENVOLVIMENTO & DOWNLOAD
 
 • Foco Atual: Vertical Slice / Alfa Jogável (~1h30 de campanha).
+• Idioma: A alfa será lançada ao menos em inglês; a tradução para pt-BR está em estudo.
 • Arquitetura: 100% nativo no RPG Maker MZ (zero plugins externos e zero código JavaScript customizado).
 • Decisões e Pendências: ver PENDENCIAS.md.
 • Como Jogar: As builds gratuitas e compiladas serão publicadas diretamente na aba Releases deste repositório.

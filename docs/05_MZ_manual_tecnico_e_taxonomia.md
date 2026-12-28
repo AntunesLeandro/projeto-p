@@ -11,6 +11,8 @@
   * Versionamento semântico para releases gratuitas no GitHub (ex: `v0.1.0-alpha`).
   * **Proteção Legal (RTP):** O conteúdo autoral em `/docs` e `/game/data` é licenciado sob **CC BY-NC 4.0** (ver `LICENSE.md`); os *assets* e códigos-base do MZ (`/img`, `/audio`, `/effects`, `/fonts`, `/js`) não devem ser redistribuídos abertamente fora de builds compiladas no GitHub Releases.
 
+* **Idioma:** Dados técnicos, banco de dados e taxonomia em **inglês**; a documentação do projeto pode usar termos em português. Equivalência das classes: Guerreiro = `Swordsman`, Mago = `Sorcerer`, Ladino = `Bandit`, Arqueiro = `Hunter`.
+
 ---
 
 ## 2. Especificações Técnicas Nativas (Vídeo, Áudio e Mapas)
@@ -35,17 +37,17 @@ Na caixa **Damage Formula** (Fórmula de Dano) do Banco de Dados do MZ, utilizar
 * **Referências:** `a` = Atacante, `b` = Alvo, `v[x]` = Valor da Variável Global `x`.
 * **Atributos:** `.hp`, `.mp`, `.tp`, `.mhp`, `.mmp`, `.atk`, `.def`, `.mat`, `.mdf`, `.agi`, `.luk`.
 * **Fórmulas Ternárias para Combos Elementais / Estados:**
-  * Sintaxe: `b.isStateAffected(ID_ESTADO) ? (FORMULA_COMBO) : (FORMULA_NORMAL)`
-  * *Exemplo (Fogo em alvo Coberto de Óleo):* `b.isStateAffected(ID_ESTADO_OLEO) ? (a.mat * 4 - b.mdf * 1.5) * 1.8 : (a.mat * 4 - b.mdf * 1.5)`
-  * **IDs de Estados não definidos:** enquanto a lista completa de Estados não for definida (`PENDENCIAS.md` A-01 e A-02), não há IDs definitivos. Qualquer Estado ou ID de Estado citado na documentação é apenas sugestão ou exemplo. Substituir `ID_ESTADO_OLEO` pelo número real ao implementar.
+  * Sintaxe: `b.isStateAffected(ID_STATE) ? (COMBO_FORMULA) : (NORMAL_FORMULA)`
+  * *Exemplo (Fogo em alvo Coberto de Óleo):* `b.isStateAffected(ID_STATE_OIL) ? (a.mat * 4 - b.mdf * 1.5) * 1.8 : (a.mat * 4 - b.mdf * 1.5)`
+  * **IDs de Estados não definidos:** enquanto a lista completa de Estados não for definida (`PENDENCIAS.md` A-01 e A-02), não há IDs definitivos. Qualquer Estado ou ID de Estado citado na documentação é apenas sugestão ou exemplo. Substituir `ID_STATE_OIL` pelo número real ao implementar.
   * Para remover o estado após o combo, adicionar o efeito nativo *Remove State* na aba *Effects* da habilidade.
 
 ---
 
 ### Tipos de Dano (Elementos)
-* Criados em *Database > Types > Elements*: **Cortante**, **Perfurante** e **Concussão**.
+* Criados em *Database > Types > Elements*: **Slashing** (Cortante), **Piercing** (Perfurante) e **Blunt** (Concussão).
 * Cada arma recebe seu tipo pela Trait *Attack Element*, no lugar de *Physical*. Se a arma mantiver os dois, o MZ usa o que causar mais dano no alvo.
-* IDs: `10` Cortante, `11` Perfurante, `12` Concussão (máximo de elementos: `12`).
+* IDs: `10` Slashing, `11` Piercing, `12` Blunt (máximo de elementos: `12`).
 * A lista de armas da alfa ainda não foi definida (`PENDENCIAS.md` A-10).
 
 ---
@@ -57,58 +59,58 @@ Para evitar conflitos ao expandir da alfa (1h30) para o jogo completo, todo ID c
 
 ### Switches Globais (`0001 - 0200`)
 * **`0001 - 0020` (Sistema e Mundo):**
-  * `0001: SW_Periodo_Noite` (`OFF` = Dia, `ON` = Noite)
-  * `0002: SW_Area_Acampamento_Permitida`
-  * `0003: SW_Clima_Chuva` | `0004: SW_Clima_Escuro`
-  * `0005: SW_Ataque_Pelas_Costas` (ativa vantagem no Turno 1)
-  * `0006: SW_Sabotagem_Local` (ambiente sabotado antes do combate)
-* **`0021 - 0040` (Recrutamento e Party):** máximo de **3 companheiros** recrutados, além do protagonista.
-  * `0021: SW_Ally_Guerreiro_Recrutado`
-  * `0022: SW_Ally_Mago_Recrutado`
-  * `0023: SW_Ally_Ladino_Recrutado`
-  * `0024: SW_Ally_Arqueiro_Recrutado`
+  * `0001: SW_Night_Time` (`OFF` = Dia, `ON` = Noite)
+  * `0002: SW_Camping_Allowed`
+  * `0003: SW_Weather_Rain` | `0004: SW_Weather_Dark`
+  * `0005: SW_Back_Attack` (ativa vantagem no Turno 1)
+  * `0006: SW_Local_Sabotage` (ambiente sabotado antes do combate)
+* **`0021 - 0040` (Recrutamento e Party):** grupo de no máximo **4** (protagonista + 3). Na alfa há 4 companheiros disponíveis: 1 Guerreiro, 1 Mago, 1 Ladino e 1 Arqueiro.
+  * `0021: SW_Ally_Warrior_Recruited`
+  * `0022: SW_Ally_Mage_Recruited`
+  * `0023: SW_Ally_Rogue_Recruited`
+  * `0024: SW_Ally_Archer_Recruited`
 * **`0041 - 0100` (Tags de Feitos e Main Quest):**
-  * Prefixos: `SW_Tag_[Feito]` e `SW_MQ01_[Etapa]`
+  * Prefixos: `SW_Tag_[Feat]` e `SW_MQ01_[Step]`
 * **`0101 - 0200` (Pistas do Diário e Side Quests):**
-  * Prefixos: `SW_Pista_[Nome]` e `SW_SQ01_[Etapa]`
+  * Prefixos: `SW_Clue_[Name]` e `SW_SQ01_[Step]`
 
 ### Variables Numéricas (`0001 - 0100`)
 * **`0001 - 0020` (Temporárias e Motor de Dados d20):**
-  * `0001: VAR_Temp_Dado_d20` (rolagem `1..20`)
-  * `0002: VAR_Temp_Bonus_Atributo` (`Atributo / 5`)
-  * `0003: VAR_Temp_Resultado_Total` (`Dado + Bonus`)
-  * `0004: VAR_Temp_CD_Alvo` (dificuldade do teste)
-  * `0005: VAR_Temp_ID_Personagem_Teste`
-  * `0006 - 0010`: Coordenadas `Player_X`, `Player_Y`, `Event_X`, `Event_Y`, `Direcao`.
+  * `0001: VAR_Temp_d20_Roll` (rolagem `1..20`)
+  * `0002: VAR_Temp_Attribute_Bonus` (`Atributo / 5`)
+  * `0003: VAR_Temp_Total_Result` (`Dado + Bonus`)
+  * `0004: VAR_Temp_Target_DC` (dificuldade do teste)
+  * `0005: VAR_Temp_Check_Actor_ID`
+  * `0006 - 0010`: Coordenadas `Player_X`, `Player_Y`, `Event_X`, `Event_Y`, `Direction`.
 * **`0021 - 0040` (Reputação e Afinidade):**
-  * `0021: VAR_Reputacao_Local`
-  * `0022: VAR_Afinidade_Guerreiro`
-  * `0023: VAR_Afinidade_Mago`
-  * `0024: VAR_Afinidade_Ladino`
-  * `0025: VAR_Afinidade_Arqueiro`
+  * `0021: VAR_Local_Reputation`
+  * `0022: VAR_Affinity_Warrior`
+  * `0023: VAR_Affinity_Mage`
+  * `0024: VAR_Affinity_Rogue`
+  * `0025: VAR_Affinity_Archer`
 * **`0041 - 0100` (Estados de Quests Ramificadas):**
-  * Prefixos: `VAR_QST_[Nome]` (`0`=Não iniciada, `1`=Ativa, `2+`=Ramos de conclusão).
+  * Prefixos: `VAR_QST_[Name]` (`0`=Não iniciada, `1`=Ativa, `2+`=Ramos de conclusão).
 
 ### Common Events (`0001 - 0030`)
-* `0001: CE_Teste_Pericia_Auto` (pega maior atributo da party e rola d20)
-* `0002: CE_Teste_Dialogo_Manual` (permite escolher quem fala e rola d20)
-* `0003: CE_Sistema_Acampamento` (chamado pelo item *Kit de Acampamento*)
-* `0004: CE_Diario_Investigativo` (chamado pelo item *Diário de Aventura*)
-* `0005: CE_Aplicar_Clima_Batalha` (chamado no Turno 0 das Troops)
+* `0001: CE_Auto_Skill_Check` (pega maior atributo da party e rola d20)
+* `0002: CE_Manual_Dialogue_Check` (permite escolher quem fala e rola d20)
+* `0003: CE_Camp_System` (chamado pelo item *Kit de Acampamento*)
+* `0004: CE_Investigation_Journal` (chamado pelo item *Diário de Aventura*)
+* `0005: CE_Apply_Battle_Weather` (chamado no Turno 0 das Troops)
 
 ---
 
 ## 5. Hierarquia de Mapas e Ordem de Produção (*Pipeline*)
 
 ### Hierarquia de Mapas
-* `000_SISTEMA_TEMPLATES` (Mapa oculto com *prefabs*: baú trancado, parede rachada, patrulha inimiga padrão, fogueira).
-* `010_REGIAO_ALFA` (Mapa externo principal)
-  * `011_Vila_Borda_Norte` (Hub seguro) -> filhos: `012_Vila_Taverna`, `013_Vila_Ferreiro`, etc.
-  * `020_Trilha_Falesias` (Exploração, coleta e recrutamento)
-  * `030_Ruinas_Abismo` (Masmorra *Five Room Dungeon*) -> filho: `031_Ruinas_Sala_Chefe`.
+* `000_SYSTEM_TEMPLATES` (Mapa oculto com *prefabs*: baú trancado, parede rachada, patrulha inimiga padrão, fogueira).
+* `010_ALPHA_REGION` (Mapa externo principal)
+  * `011_North_Edge_Village` (Hub seguro) -> filhos: `012_Village_Tavern`, `013_Village_Blacksmith`, etc.
+  * `020_Cliff_Trail` (Exploração, coleta e recrutamento)
+  * `030_Abyss_Ruins` (Masmorra *Five Room Dungeon*) -> filho: `031_Ruins_Boss_Room`.
 
 ### Ordem Obrigatória de Construção
-1. **Fundação & Templates:** Reservar IDs, configurar *System 1/2* (*Turn-Based Side-View*) e montar `000_SISTEMA_TEMPLATES` + `CE_0001` a `CE_0005`.
+1. **Fundação & Templates:** Reservar IDs, configurar *System 1/2* (*Turn-Based Side-View*) e montar `000_SYSTEM_TEMPLATES` + `CE_0001` a `CE_0005`.
 2. **Greyboxing:** Montar todos os mapas da alfa com layout básico (sem decoração), implementar eventos da *Main Quest*, recrutamentos e obstáculos de perícias até o jogo ser zerável do início ao fim.
 3. **Banco de Dados & Combate:** Configurar os 4 arquétipos (Níveis 1–5), habilidades, combos elementais, inimigos e chefe usando o *Battle Test*.
 4. **Narrativa Secundária & Reatividade:** Implementar diálogos definitivos, *Falhas Benéficas*, rotina Dia/Noite dos NPCs e *Side Quests*.
