@@ -1,15 +1,15 @@
 # 05_MZ_manual_tecnico_e_taxonomia.md
-> **Escopo:** Diretrizes técnicas estritas do **RPG Maker MZ** (100% nativo), especificações de áudio/vídeo, sintaxe de fórmulas, taxonomia de IDs, pipeline de construção e regras de otimização para **Claude Free + GitHub Open Source** no **Projeto P**.
+> **Escopo:** Diretrizes técnicas estritas do **RPG Maker MZ** (100% nativo), especificações de áudio/vídeo, sintaxe de fórmulas, taxonomia de IDs, pipeline de construção e regras de otimização para **Claude Free + GitHub (conteúdo aberto não comercial)** no **Projeto P**.
 
 ---
 
 ## 1. Regras Absolutas da Engine e Fluxo de Trabalho
 * **100% Recursos Nativos:** É estritamente **proibido** sugerir plugins externos (VisuStella, Yanfly, etc.) ou trechos de código JavaScript customizado (`Script Call` complexo). Toda mecânica deve ser resolvida usando o **Banco de Dados**, **Comandos de Eventos**, **Switches**, **Variables**, **Common Events**, **Self Switches** e **Traits** nativos do RPG Maker MZ.
 * **Otimização para Claude (Plano Gratuito):** Responder de forma direta, modular e objetiva. Evitar repetir textos longos dos documentos de referência; entregar receitas de eventos passo a passo prontas para implementar.
-* **Padrões GitHub Open Source & Releases:**
+* **Padrões GitHub & Releases:**
   * Usar *Conventional Commits* nas sugestões de versionamento (ex: `feat(quest): adiciona resolucao alternativa`, `fix(battle): ajusta formula de combo elemental`).
   * Versionamento semântico para releases gratuitas no GitHub (ex: `v0.1.0-alpha`).
-  * **Proteção Legal (RTP):** Os arquivos em `/docs` e `/game/data` são Open Source, mas os *assets* proprietários nativos do MZ (`/img`, `/audio`) não devem ser redistribuídos abertamente fora de builds compiladas no GitHub Releases.
+  * **Proteção Legal (RTP):** O conteúdo autoral em `/docs` e `/game/data` é licenciado sob **CC BY-NC 4.0** (ver `LICENSE.md`); os *assets* e códigos-base do MZ (`/img`, `/audio`, `/effects`, `/fonts`, `/js`) não devem ser redistribuídos abertamente fora de builds compiladas no GitHub Releases.
 
 ---
 
@@ -36,7 +36,7 @@ Na caixa **Damage Formula** (Fórmula de Dano) do Banco de Dados do MZ, utilizar
 * **Atributos:** `.hp`, `.mp`, `.tp`, `.mhp`, `.mmp`, `.atk`, `.def`, `.mat`, `.mdf`, `.agi`, `.luk`.
 * **Fórmulas Ternárias para Combos Elementais / Estados:**
   * Sintaxe: `b.isStateAffected(ID_ESTADO) ? (FORMULA_COMBO) : (FORMULA_NORMAL)`
-  * *Exemplo (Fogo em alvo Coberto de Óleo - Estado 15):* `b.isStateAffected(15) ? (a.mat * 4 - b.mdf * 1.5) * 1.8 : (a.mat * 4 - b.mdf * 1.5)`
+  * *Exemplo ilustrativo (Fogo em alvo Coberto de Óleo, Estado 15). Estados e IDs em aberto, ver `PENDENCIAS.md` A-01 e A-02:* `b.isStateAffected(15) ? (a.mat * 4 - b.mdf * 1.5) * 1.8 : (a.mat * 4 - b.mdf * 1.5)`
   * Para remover o estado após o combo, adicionar o efeito nativo *Remove State* na aba *Effects* da habilidade.
 
 ---
@@ -50,7 +50,8 @@ Para evitar conflitos ao expandir da alfa (1h30) para o jogo completo, todo ID c
   * `0002: SW_Area_Acampamento_Permitida`
   * `0003: SW_Clima_Chuva` | `0004: SW_Clima_Escuro`
   * `0005: SW_Ataque_Pelas_Costas` (ativa vantagem no Turno 1)
-* **`0021 - 0040` (Recrutamento e Party):**
+  * `0006: SW_Sabotagem_Local` (ambiente sabotado antes do combate)
+* **`0021 - 0040` (Recrutamento e Party):** máximo de **3 companheiros** recrutados, além do protagonista.
   * `0021: SW_Ally_Guerreiro_Recrutado`
   * `0022: SW_Ally_Mago_Recrutado`
   * `0023: SW_Ally_Ladino_Recrutado`
@@ -96,7 +97,7 @@ Para evitar conflitos ao expandir da alfa (1h30) para o jogo completo, todo ID c
   * `030_Ruinas_Abismo` (Masmorra *Five Room Dungeon*) -> filho: `031_Ruinas_Sala_Chefe`.
 
 ### Ordem Obrigatória de Construção
-1. **Fundação & Templates:** Reservar IDs, configurar *System 1/2* (*Turn-Based Side-View*) e montar `000_SISTEMA_TEMPLATES` + `CE_001` a `CE_005`.
+1. **Fundação & Templates:** Reservar IDs, configurar *System 1/2* (*Turn-Based Side-View*) e montar `000_SISTEMA_TEMPLATES` + `CE_0001` a `CE_0005`.
 2. **Greyboxing:** Montar todos os mapas da alfa com layout básico (sem decoração), implementar eventos da *Main Quest*, recrutamentos e obstáculos de perícias até o jogo ser zerável do início ao fim.
 3. **Banco de Dados & Combate:** Configurar os 4 arquétipos (Níveis 1–5), habilidades, combos elementais, inimigos e chefe usando o *Battle Test*.
 4. **Narrativa Secundária & Reatividade:** Implementar diálogos definitivos, *Falhas Benéficas*, rotina Dia/Noite dos NPCs e *Side Quests*.

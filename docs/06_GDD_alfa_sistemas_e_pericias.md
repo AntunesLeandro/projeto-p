@@ -1,21 +1,22 @@
 # 06_GDD_alfa_sistemas_e_pericias.md
-> **Escopo:** Definição da fatia vertical (Alfa de ~1h30), recrutamento gradual de até 4 personagens, Matriz Simétrica de 12 Perícias, Sistema Híbrido de Dados, Acampamento estilo *Baldur's Gate 3* (ciclo Dia/Noite e Crafting) e Diário Investigativo do **Projeto P**.
+> **Escopo:** Definição da fatia vertical (Alfa de ~1h30), protagonista criado pelo jogador e recrutamento de até 3 companheiros, Matriz Simétrica de 12 Perícias, Sistema Híbrido de Dados, Acampamento estilo *Baldur's Gate 3* (ciclo Dia/Noite e Crafting) e Diário Investigativo do **Projeto P**.
 
 ---
 
 ## 1. Escopo da Alfa (Vertical Slice — ~1h30)
 * **Objetivo:** Entregar uma experiência completa, fechada e altamente rejogável que demonstre a identidade de CRPG do **Projeto P** usando apenas recursos nativos do RPG Maker MZ.
 * **Estrutura de Ritmo (90 minutos):**
-  * **00–15 min (Abertura & Hub):** Chegada à vila na borda do continente plano (Dia); apresentação da atmosfera sublime; recrutamento do primeiro companheiro; ativação do gancho principal e 1–2 *side quests*.
-  * **15–40 min (Exploração Externa & Recrutamento):** Travessia da trilha das falésias com inimigos visíveis, obstáculos de perícias, recrutamento dos demais companheiros para fechar o quarteto e primeiro **Acampamento** (virando Noite).
+  * **00–15 min (Abertura & Hub):** Chegada à vila na borda do continente plano (Dia); apresentação da atmosfera sublime; criação do protagonista; recrutamento do primeiro companheiro; ativação do gancho principal e 1–2 *side quests*.
+  * **15–40 min (Exploração Externa & Recrutamento):** Travessia da trilha das falésias com inimigos visíveis, obstáculos de perícias, recrutamento de mais 2 companheiros para fechar o quarteto e primeiro **Acampamento** (virando Noite).
   * **40–75 min (Masmorra — *Five Room Dungeon*):** Exploração das ruínas na borda do abismo com múltiplos caminhos, quebra-cabeças elementais/físicos, encontros táticos e coleta de pistas.
   * **75–90 min (Clímax & Epílogo):** Confronto contra o chefe (com ambiente interativo), retorno à vila com consequências de reputação e gancho narrativo final.
 
 ---
 
 ## 2. Grupo (Party), Arquétipos e Ficha Base de Personagem
-* **Tamanho do Grupo:** Até **4 personagens ativos**, recrutados gradualmente ao longo da jornada.
-* **Arquétipos Obrigatórios:**
+* **Tamanho do Grupo:** No máximo **4 personagens**: o **protagonista** + até **3 companheiros** recrutados gradualmente.
+* **Protagonista:** Criado no início do jogo, com classe, atributos e perícias escolhidos pelo jogador (método em aberto, ver `PENDENCIAS.md` A-04 e A-05).
+* **Arquétipos (classes disponíveis):**
   1. **Guerreiro (1 ou 2 Mãos):** Vanguarda física, controle de espaço, quebra de bloqueios e manutenção de armas.
   2. **Mago:** Controle elemental, manipulação arcana do cenário, leitura de textos antigos e encantamentos.
   3. **Ladino:** Infiltração, furtividade, desarme de armadilhas, ataque pelas costas e alquimia.
@@ -31,7 +32,7 @@
   * `LUK` (Sorte / Instinto)
 * **Atributos Secundários:** `DEF` (Defesa Física) e `MDF` (Defesa Mágica).
 * **Curva da Alfa:** Níveis **1 a 5** (1 habilidade nova marcante por nível).
-* **Camada Narrativa:** Traço de personalidade, motivação pessoal (*Desejo vs. Necessidade*), variável de **Afinidade** (`VAR_Afinidade_[Nome]`) e diálogos exclusivos de acampamento.
+* **Camada Narrativa:** Traço de personalidade, motivação pessoal (*Desejo vs. Necessidade*), variável de **Afinidade** (`VAR_Afinidade_[Arquétipo]`, apenas companheiros) e diálogos exclusivos de acampamento.
 
 ---
 
@@ -65,7 +66,7 @@ As perícias são divididas simetricamente entre os 4 atributos principais para 
   * Ao interagir com um obstáculo no mapa, o *Common Event* `CE_Teste_Pericia_Auto` verifica automaticamente qual membro **ativo e vivo na party** possui o maior valor no atributo exigido, toca o efeito sonoro (SE) de dados rolando, gera `1d20` (`Random 1..20`), soma `Atributo / 5` e compara com a Classe de Dificuldade (`CD`).
   * **Regra de Design:** Nenhum obstáculo crítico da história principal pode depender de apenas 1 perícia; oferecer sempre pelo menos **2 abordagens alternativas** (ex: *Ladinagem [AGI]* ou *Atletismo [ATK]*).
 * **Dentro de Combate:**
-  * O motor matemático nativo do RPG Maker MZ resolve os turnos, utilizando **Taxa de Acerto (%)** e **Variância de Dano (%)** elevadas (`25%–40%`) para emular rolagens de dados sem scripts externos.
+  * O motor matemático nativo do RPG Maker MZ resolve os turnos, utilizando **Taxa de Acerto (%)** e **Variância de Dano (%)** elevadas (`25%–40%`; faixa em aberto, ver `PENDENCIAS.md` A-03) para emular rolagens de dados sem scripts externos.
 
 ---
 
@@ -75,7 +76,7 @@ As perícias são divididas simetricamente entre os 4 atributos principais para 
   * **Em Tavernas (Cidades):** Descanso 100% seguro mediante pagamento em **Ouro**.
 * **Hub de Atividades no Acampamento:** Antes de dormir, o jogador pode realizar ações de gestão:
   1. **Cozinhar e Crafting:** Usar *Ferraria*, *Alquimia*, *Escriba/Encantamento* ou *Artífice* conforme os especialistas presentes e materiais coletados.
-  2. **Conversar com Companheiros:** Diálogos opcionais de fogueira baseados na `VAR_Afinidade_[Nome]` e nos eventos recentes da história.
+  2. **Conversar com Companheiros:** Diálogos opcionais de fogueira baseados na `VAR_Afinidade_[Arquétipo]` e nos eventos recentes da história.
 * **Alternância Automática Dia / Noite:**
   * Todo descanso inverte a *Switch* global `0001: SW_Periodo_Noite` (`OFF` = Dia -> `ON` = Noite; `ON` = Noite -> `OFF` = Dia) e ajusta a tonalidade de tela (*Tint Screen*) e sons ambientes (*BGS*).
   * **Impacto Sistêmico:** À noite, o campo de visão dos inimigos no mapa diminui (favorecendo *Furtividade*), mas inimigos mais perigosos patrulham as bordas e os NPCs das cidades assumem sua rotina noturna.

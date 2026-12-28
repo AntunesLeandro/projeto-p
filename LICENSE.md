@@ -23,3 +23,5 @@ Sob os seguintes termos:
 ## 2. Exceção Legal: Recursos Proprietários do RPG Maker MZ (RTP)
 
 Esta licença **NÃO SE APLICA** aos recursos gráficos, sonoros, fontes, efeitos Effekseer e códigos-base (*core scripts*) pertencentes ao **RPG Maker MZ** e seu *Run Time Package (RTP)*, que são propriedade intelectual exclusiva da **Gotcha Gotcha Games Inc.** e estão protegidos por seus respectivos Termos de Uso (EULA), não podendo ser extraídos ou redistribuídos fora das builds compiladas do jogo.
+
+Nos arquivos `game/data/*.json`, a licença CC BY-NC 4.0 cobre somente o conteúdo criado pelo autor. Entradas padrão geradas pela engine (banco de dados inicial, termos e configurações) permanecem sob os termos do RPG Maker MZ.

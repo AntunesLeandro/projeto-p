@@ -8,6 +8,21 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ## [Unreleased]
 
 ### Adicionado
+- **`PENDENCIAS.md`:** Registro de decisões validadas, não validadas e em aberto.
+- **Protagonista:** Criado no início do jogo (classe, atributos e perícias); grupo de no máximo 4, com até 3 companheiros.
+- **Taxonomia:** Reservada a switch `0006: SW_Sabotagem_Local`.
+
+### Alterado
+- **`.gitignore`:** `game/data/*.json` passa a ser versionado; o restante de `game/` continua local.
+- **`LICENSE.md`:** Delimitado o alcance da CC BY-NC 4.0 sobre `game/data`.
+- **`docs/02`, `05`, `06`, `07`:** Grupo e protagonista atualizados; Estados, combos e variância de dano marcados como em aberto.
+
+### Corrigido
+- **`README.md`:** Passa a citar a CC BY-NC 4.0 (antes falava em "open source"); composição do grupo alinhada.
+- **Crítico (`docs/07`):** Removidos efeitos sem suporte nativo no MZ (crítico garantido por State e dano crítico recebido).
+- **Nomenclatura:** `VAR_Afinidade_[Arquétipo]` e `CE_0001` a `CE_0005` padronizados.
+
+### Adicionado
 - **Documentação Base (`docs/`):** Adicionados os 8 documentos fundamentais de Game Design, Engenharia RPG Maker MZ (100% nativo), GDD da Alfa (~1h30) e Worldbuilding do **Projeto P**:
   - `01_GD_sistemas_mda_e_lentes.md`
   - `02_GD_matematica_e_design_rpg.md`

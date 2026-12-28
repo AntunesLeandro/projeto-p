@@ -4,23 +4,25 @@
 ---
 
 ## 1. Combate Tático em Visão Lateral (*Turn-Based Side-View*)
-O combate do **Projeto P** utiliza o sistema *Turn-Based* clássico nativo do MZ em visão lateral (*SV Battlers* `9x6`), focado em sinergia entre os 4 arquétipos e vantagem tática conquistada no mapa antes do confronto.
+O combate do **Projeto P** utiliza o sistema *Turn-Based* clássico nativo do MZ em visão lateral (*SV Battlers* `9x6`), focado em sinergia entre os arquétipos do grupo e vantagem tática conquistada no mapa antes do confronto.
 
 ### Encontros Visíveis, Furtividade e Flanqueamento
 * **Inimigos Visíveis no Mapa:** Eventos configurados com rotas de patrulha fixa ou movimentação aleatória delimitada. Não existem encontros aleatórios invisíveis (exceto emboscadas de acampamento).
 * **Campo de Visão Simples:** Cada evento inimigo verifica uma linha reta frontal (3 a 4 *tiles* durante o **Dia**, reduzida para 1 a 2 *tiles* à **Noite**). Se o jogador entrar nessa linha sem sucesso em *Furtividade*, o inimigo inicia perseguição.
 * **Sincronia de Direção (Ataque pelas Costas):** Antes de chamar o comando *Battle Processing*, o evento do inimigo compara a direção do jogador com a sua própria (`Player Facing == Event Facing`):
-  * **Contato Pelas Costas:** Ativa `SW_Ataque_Pelas_Costas = ON`. No Turno 0 da batalha, aplica o estado **Desprevenido** nos inimigos (reduzindo evasão/defesa ou garantindo acerto crítico no Turno 1) e toca som/animação de impacto.
+  * **Contato Pelas Costas:** Ativa `SW_Ataque_Pelas_Costas = ON`. No Turno 0 da batalha, aplica o estado **Desprevenido** nos inimigos (reduzindo evasão/defesa no Turno 1) e toca som/animação de impacto.
   * **Contato Frontal (Inimigo alertado):** Combate padrão.
 
 ### Combos Elementais e Superfícies (Estilo *Divinity: Original Sin 2*)
+> **Em aberto:** a lista final de Estados e combos não foi decidida (`PENDENCIAS.md` A-01). Os itens abaixo são exemplos de referência.
+
 Emulados nativamente usando **Estados (*States*)** combinados com **Fórmulas Ternárias** na caixa de dano das habilidades:
 * **Estado `Encharcado` (aplicado por magia de Água ou clima de Chuva):**
   * Habilidades de **Raio** causam `+80%` de dano e aplicam chance de *Atordoamento*; habilidades de **Gelo** aplicam *Congelamento*; habilidades de **Fogo** têm dano reduzido e removem *Encharcado*.
 * **Estado `Coberto de Óleo` (aplicado por item do Arqueiro/Artífice):**
   * Habilidades de **Fogo** detonam o óleo, causando dano massivo em área/alvo e removendo o estado.
 * **Estado `Vulnerável / Armadura Rachada` (aplicado pelo Guerreiro):**
-  * Aumenta o dano crítico recebido de ataques perfurantes do **Ladino** e **Arqueiro**.
+  * Aumenta o dano recebido de ataques do elemento *Perfurante* (*Element Rate* no State), usado por **Ladino** e **Arqueiro**.
 
 ### Efeitos Ambientais, Ambiente Interativo e Inspeção Tática
 * **Clima e Sabotagem no Combate:** Ao iniciar a luta, o evento da *Troop* (Turno 0) verifica *Switches* globais de ambiente (`SW_Clima_Chuva`, `SW_Clima_Escuro`, `SW_Sabotagem_Local`) e aplica automaticamente estados ocultos nos combatentes (ex: chuva aplica *Encharcado* em todos; sabotagem prévia via *Demolição* reduz o HP inicial ou a defesa do grupo inimigo).
