@@ -17,8 +17,11 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
   - `06_GDD_alfa_sistemas_e_pericias.md`
   - `07_GDD_combate_crpg_e_reatividade.md`
   - `08_WORLDBUILDING_projeto_p.md`
-- **Governança e Licenciamento:** Adicionado `LICENSE.md` com licenciamento aberto para documentação e narrativa, resguardando os direitos proprietários do RTP do RPG Maker MZ.
+- **Governança e Licenciamento:** Adicionado `LICENSE.md` sob licença **CC BY-NC 4.0** (uso, cópia, transferência e modificação livres exclusivamente para fins não comerciais), mantendo a exceção legal para os recursos proprietários do RPG Maker MZ.
 - **Controle de Versão:** Configurado `.gitignore` para manter o diretório local do jogo (`game/`), recursos proprietários da *engine*, builds compactadas e arquivos temporários fora do repositório público.
 
 ### Alterado
-- **Apresentação (`README.md`):** Atualizado com a visão geral do universo, pilares mecânicos de CRPG, status do desenvolvimento da alfa e notas de transparência e autoria.
+- **Apresentação (`README.md`):** Atualizado com a visão geral do universo, pilares mecânicos de CRPG, status do desenvolvimento da alfa, termos de licenciamento não comercial (**CC BY-NC 4.0**) e notas de transparência e autoria.
+
+### Removido
+- **Licença Padrão:** Removido o arquivo `LICENSE` (GPL 3.0) gerado automaticamente na criação do repositório no GitHub para evitar conflito com o licenciamento não comercial definido em `LICENSE.md`.
