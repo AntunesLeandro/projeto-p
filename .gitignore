@@ -1,0 +1,26 @@
+# ==============================================================================
+# .gitignore — Projeto P
+# ==============================================================================
+
+# 1. Pasta Completa do Projeto RPG Maker MZ
+# Mantém todo o projeto, saves e recursos proprietários (RTP/Core) estritamente
+# locais. Apenas a documentação (docs/) e metadados são versionados no GitHub.
+game/
+
+# 2. Pastas e Arquivos de Build / Deployment Local (devem ir apenas para Releases)
+deploy/
+deployment/
+build/
+*.zip
+*.7z
+*.rar
+
+# 3. Arquivos de Sistema Operacional e Editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
