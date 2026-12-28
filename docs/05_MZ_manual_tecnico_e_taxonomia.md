@@ -105,9 +105,10 @@ Para evitar conflitos ao expandir da alfa (1h30) para o jogo completo, todo ID c
 ### Hierarquia de Mapas
 * `000_SYSTEM_TEMPLATES` (Mapa oculto com *prefabs*: baú trancado, parede rachada, patrulha inimiga padrão, fogueira).
 * `010_ALPHA_REGION` (Mapa externo principal)
-  * `011_North_Edge_Village` (Hub seguro) -> filhos: `012_Village_Tavern`, `013_Village_Blacksmith`, etc.
+  * `011_South_Isle_Village` (Hub seguro antes do ataque) -> filhos: `012_Village_Tavern`, `013_Village_Blacksmith`, etc.
+  * `014_South_Isle_Village_Attacked` (cópia destruída da vila: resgate, chefe e nau-voadora)
   * `020_Cliff_Trail` (Exploração, coleta e recrutamento)
-  * `030_Abyss_Ruins` (Masmorra *Five Room Dungeon*) -> filho: `031_Ruins_Boss_Room`.
+  * `030_Abyss_Ruins` (Masmorra *Five Room Dungeon*) -> filho: `031_Ruins_Depths` (fóssil e guardas).
 
 ### Ordem Obrigatória de Construção
 1. **Fundação & Templates:** Reservar IDs, configurar *System 1/2* (*Turn-Based Side-View*) e montar `000_SYSTEM_TEMPLATES` + `CE_0001` a `CE_0005`.

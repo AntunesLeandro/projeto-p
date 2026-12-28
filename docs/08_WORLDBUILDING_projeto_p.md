@@ -20,7 +20,7 @@
 ---
 
 ## 3. Geopolítica, Navegação e as Bordas
-* **Limitação das Aeronaves:** A aeronavegação existe e permite viajar entre o continente natal e as ilhas próximas dentro do mesmo plano. Contudo, não é possível cruzar espaços extremamente grandes (milhares de quilômetros) nem navegar entre diferentes planos, mantendo o restante do universo inacessível.
+* **Limitação das Naus-Voadoras:** A navegação aérea em naus-voadoras existe e permite viajar entre o continente e as ilhas próximas dentro do mesmo plano. Contudo, não é possível cruzar espaços extremamente grandes (milhares de quilômetros) nem navegar entre diferentes planos, mantendo o restante do universo inacessível.
 * **O Papel Estratégico e Simbólico das Bordas:** Como o mar de nuvens funciona como um oceano, as extremidades dos continentes planos atuam como **"costas aéreas"** vitais, perigosas e cercadas de mistério:
   * **Capitais e Fortalezas:** Construídas nas bordas por serem naturalmente seguras e fortificadas, controlando as rotas comerciais aéreas com as ilhas vizinhas e dependendo do interior agrícola para suprimentos (gerando tensões comerciais e econômicas úteis para *quests*).
   * **Prisões:** Instaladas nos penhascos mais extremos e isolados, onde o abismo de nuvens e os ventos cortantes servem como barreiras naturais intransponíveis.
@@ -40,3 +40,37 @@
 ## 5. Diretrizes de Escrita para NPCs e Lore
 * **Regra da Perspectiva Limitada:** Nenhum NPC comum deve explicar a natureza cósmica real do universo ou confirmar a existência real de dragões interplanares. Todo comentário sobre o céu, as bordas ou os dragões deve soar como **superstição, fé, relato de marinheiro aéreo ou teoria acadêmica incompleta**.
 * **Recompensando a Curiosidade:** Textos antigos, ruínas nas bordas e observações astronômicas decifradas via **Conhecimento (`MAT`)** ou **Percepção (`LUK`)** devem plantar sementes sutis dessa verdade maior no **Diário de Aventura** sem entregá-la de mão beijada durante a alfa.
+
+---
+
+## 6. Dragões: História do Mundo
+* São nativos deste plano, muito inteligentes (sem consciência plena como a humana) e hoje vistos como lenda contada a crianças.
+* Viviam em fendas e cavernas nas falésias, centenas de metros abaixo das bordas, inalcançáveis para humanos.
+* Humanos e dragões criaram um laço de sobrevivência mútua: os dragões ofereciam força, velocidade e poder destrutivo; os humanos limpavam escamas, removiam parasitas e fabricavam selas e proteções. Juntos, mergulhavam nas nuvens e chegaram a viajar para outros planos.
+* A parceria durou pouco: por ambição, os humanos passaram a subjugar e escravizar dragões. Eles resistiram e, ao que se acredita oficialmente, foram extintos.
+
+## 7. A Guerreira Mártir e a Ordem Secreta
+* Uma guerreira e seu dragão recusaram-se a atacar as criaturas e protestaram publicamente. Ela deixou uma carta e voou para um plano distante (local possivelmente explorável), onde viveram até o fim.
+* Sua partida e morte a tornaram mártir e desencadearam uma guerra civil.
+* Os remanescentes formaram um círculo muito restrito que guarda e transmite a história verdadeira.
+
+## 8. O Império
+* Monarquia que controla o continente e as ilhas ao redor.
+* Mantém os dragões em segredo para evitar o caos. Fora a Ordem Secreta, só a Imperadora e seu círculo (conselheiros, generais, cardeais e arcebispos) sabem a verdade. Apesar das intrigas, esse pacto de silêncio é preservado (motivações cinzentas da alta monarquia em aberto).
+
+## 9. Geografia e Clima
+* **Extremo Sul (ilha inicial):** Frio, estações definidas, inverno abaixo de 0 °C, nevascas finas e ventos fortes. A ilha é periférica e suburbana, a poucas centenas de quilômetros da capital, a quem serve e com quem comercia.
+* **Sul (capital):** Frio/subtropical (referência: Sul do Brasil e regiões frias de Argentina e Chile), pouca neve ocasional, ventos fortes e florestas.
+* **Zona Central:** Planaltos, mesas e cânions que protegem do vento; cidades grandes nas áreas baixas, florestas tropicais, clima temperado que esfria rumo ao norte.
+* **Norte:** Cordilheiras, vales, lagos, coníferas, florestas boreais e fiordes; extremo norte ártico. Menos desenvolvido.
+* **Desenvolvimento:** Maior ao sul, perto da capital, e menor rumo ao norte; a ilha inicial é a exceção.
+* **Contorno:** Ilhas, arquipélagos, promontórios, cabos e penínsulas.
+* **Fratura do Firmamento:** Rachadura de vários quilômetros no extremo norte, mais larga no centro. Papel em aberto.
+
+## 10. Camadas de Verdade
+| Tema | Verdade do mundo | O que o povo acredita | O que a alfa revela |
+|---|---|---|---|
+| Dragões | Existiram e conviveram com humanos | Lenda infantil e superstição | Apenas indícios, sem confirmação |
+| Mártir e Ordem | Houve dissidência e guerra civil | Em aberto (`PENDENCIAS.md` A-15) | Nada explícito |
+| Império | A elite esconde a verdade | Autoridade política | Repressão na ilha |
+| Outros planos | Existem | Mito | Nada |

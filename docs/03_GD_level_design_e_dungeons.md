@@ -23,7 +23,7 @@ Para manter o engajamento ao longo da **alfa de 1h30**, cada área ou masmorra d
 3. **Complicar (Combinação Sob Pressão):** Unir duas ou mais mecânicas (ex: um inimigo patrulhando perto de uma parede rachada em clima de chuva, onde o jogador pode demolir a estrutura para sabotar o cenário antes de iniciar o combate).
 
 ### Controle de Pacing (Tensão vs. Alívio)
-* Alternar momentos de alta tensão (masmorra escura, patrulhas densas, desgaste de HP/MP) com válvulas de escape (uma clareira segura para montar acampamento, uma sala de tesouro opcional ou o retorno à vila).
+* Alternar momentos de alta tensão (masmorra escura, patrulhas densas, desgaste de HP/MP) com válvulas de escape (uma clareira segura para montar acampamento, uma sala de tesouro opcional ou o retorno à vila, quando seguro).
 * Evitar mapas gigantescos e vazios: em RPG Maker MZ (`48x48`), um mapa deve ser compacto o suficiente para que o jogador encontre algo interessante (um NPC, um ponto de coleta, um inimigo ou uma pista) a cada **8 a 15 segundos** de caminhada.
 
 ---
@@ -34,8 +34,8 @@ Para a masmorra principal da alfa de **1h30**, aplicar o modelo de **5 Salas (ou
 1. **Sala 1 — A Entrada e o Guardião:** Estabelece o tema visual do local (ex: ruínas antigas na borda do platô) e apresenta um obstáculo inicial com **múltiplas soluções** (ex: enfrentar o guarda de frente, flanqueá-lo pelas costas ou usar *Ladinagem/Atletismo* para entrar por uma passagem lateral).
 2. **Sala 2 — O Quebra-Cabeça ou Desafio de Perícia:** Um encontro focado em exploração e raciocínio usando as **12 Perícias** e elementos do cenário (ex: criar uma ponte de gelo com *Arcanismo*, decifrar uma inscrição com *Conhecimento* ou desarmar armadilhas com *Ladinagem*), recompensando a curiosidade com um atalho ou recurso.
 3. **Sala 3 — O Revés ou Complicação (*Setback*):** Uma reviravolta que aumenta a tensão (ex: uma ponte desaba, uma patrulha dupla bloqueia o caminho principal ou o clima muda para tempestade), incentivando o jogador a usar suprimentos ou procurar uma rota secundária.
-4. **Sala 4 — O Clímax / Confronto com o Chefe:** Uma batalha tática em visão lateral (*Side-View*) que testa tudo o que foi aprendido, contendo **elementos de ambiente interativo** na arena (ex: pilares instáveis, braseiros ou poças d'água para combos elementais).
-5. **Sala 5 — A Revelação e a Recompensa:** A resolução narrativa da masmorra (um item único com *Traits* especiais, uma pista crucial registrada no **Diário Investigativo** e o ganho de **Reputação Local** ao retornar à vila).
+4. **Sala 4 — O Clímax da Masmorra:** O confronto mais forte das ruínas. Na alfa, é a luta contra os guardas do Império; o **chefe da alfa (Sargento)** fica na vila atacada e é ele que usa o **ambiente interativo** (ex: vigas instáveis, focos de incêndio).
+5. **Sala 5 — A Revelação e a Recompensa:** A resolução da masmorra (item importante e pista no **Diário Investigativo**). Na alfa, o retorno leva à vila sob ataque (`06`, seção 1).
 
 ---
 

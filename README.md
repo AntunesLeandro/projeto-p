@@ -8,7 +8,7 @@ SOBRE ESTE JOGO
 
 Contemple o Sublime nas Alturas
 
-A civilização prospera sobre imensos platôs continentais de terra firme — recortados por vales, montanhas e rios — flutuando em um vasto oceano atmosférico de nuvens e correntes de vento. Nas bordas aéreas onde a pedra termina, erguem-se fortalezas inexpugnáveis, capitais comerciais e prisões isoladas pelo abismo. Aeronaves cruzam os céus rumo às ilhas vizinhas, mas ninguém ousa desafiar as grandes distâncias. No firmamento, luzes distantes alimentam antigas superstições, enquanto relatos sobre criaturas colossais capazes de cruzar o vazio sobrevivem apenas como mito.
+A civilização prospera sobre imensos platôs continentais de terra firme — recortados por vales, montanhas e rios — flutuando em um vasto oceano atmosférico de nuvens e correntes de vento. Nas bordas aéreas onde a pedra termina, erguem-se fortalezas inexpugnáveis, capitais comerciais e prisões isoladas pelo abismo. Naus-voadoras cruzam os céus rumo às ilhas vizinhas, mas ninguém ousa desafiar as grandes distâncias. No firmamento, luzes distantes alimentam antigas superstições, enquanto relatos sobre criaturas colossais capazes de cruzar o vazio sobrevivem apenas como mito.
 
 Crie seu Protagonista e Reúna o Grupo
 

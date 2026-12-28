@@ -5,11 +5,35 @@
 
 ## 1. Escopo da Alfa (Vertical Slice — ~1h30)
 * **Objetivo:** Entregar uma experiência completa, fechada e altamente rejogável que demonstre a identidade de CRPG do **Projeto P** usando apenas recursos nativos do RPG Maker MZ.
-* **Estrutura de Ritmo (90 minutos):**
-  * **00–15 min (Abertura & Hub):** Chegada à vila na borda do continente plano (Dia); apresentação da atmosfera sublime; criação do protagonista; recrutamento do primeiro companheiro; ativação do gancho principal e 1–2 *side quests*.
-  * **15–40 min (Exploração Externa & Recrutamento):** Travessia da trilha das falésias com inimigos visíveis, obstáculos de perícias, recrutamento de mais 2 companheiros para fechar o quarteto e primeiro **Acampamento** (virando Noite).
-  * **40–75 min (Masmorra — *Five Room Dungeon*):** Exploração das ruínas na borda do abismo com múltiplos caminhos, quebra-cabeças elementais/físicos, encontros táticos e coleta de pistas.
-  * **75–90 min (Clímax & Epílogo):** Confronto contra o chefe (com ambiente interativo), retorno à vila com consequências de reputação e gancho narrativo final.
+* **Cenário:** Ilha periférica no extremo sul (ver `08_WORLDBUILDING_projeto_p.md`), onde o Império reforçou recentemente a presença militar. Guardas e o Sargento local são agressivos e os moradores não entendem o motivo.
+* **Gancho:** O protagonista aceita um trabalho muito bem pago, de mandante anônimo, para procurar itens específicos na ilha e nas ruínas (enredo em `09_ENREDO_e_personagens.md`, com *spoilers*).
+* **Motivação de partida:** A destruição da vila pelo Império, com perda de pessoas queridas.
+* **Sentimento no fim da alfa:** Tristeza por deixar a terra natal, apreensão com o futuro, revolta pela perda, medo do Império e leve determinação.
+* **Estrutura de Ritmo (90 minutos; divisão de tempo proposta, `PENDENCIAS.md` N-07):**
+  * **00–25 min (Vila):** Criação do protagonista; vila pequena e viva, com comércio, habitantes e *quests* curtas que criam vínculo; primeiro companheiro; aceitação do trabalho.
+  * **25–45 min (Trilha das Falésias):** Inimigos visíveis, obstáculos de perícia, mais 2 companheiros e primeiro **Acampamento** (virando Noite).
+  * **45–70 min (Ruínas — *Five Room Dungeon*):** Exploração com múltiplos caminhos; o fóssil é o ponto alto; confronto com os guardas; fuga. A invasão é sempre descoberta (guardas mortos ou um guarda avisa o Sargento).
+  * **70–90 min (Ataque, Chefe e Partida):** A vila é destruída (total ou parcialmente, N-06); o jogador salva quem puder, sem conseguir salvar todos; enfrenta o **Sargento**, que é incapacitado e não morre; o grupo foge em uma **nau-voadora**.
+
+### Itens Buscados
+| Item | Local | Efeito de jogo |
+|---|---|---|
+| Tabuleta com escrituras antigas, de aparência comum | Vila (proposta, N-08) | Nenhum |
+| Peça pequena e quebrada de armadura antiga | Trilha (proposta, N-08) | Nenhum |
+| Fóssil (dente ou garra) | Ruínas | Bônus em 4 perícias, sem efeito em combate |
+
+* **Fóssil:** Aumenta levemente *Atletismo*, *Furtividade e Acrobacia*, *Arcanismo* e *Percepção* (valor proposto: +2, N-09). O evento do obstáculo liga uma *Switch* antes de chamar `CE_Auto_Skill_Check`; o *Common Event* soma o bônus se o grupo tiver o item e desliga a *Switch*.
+* **Sinais de importância:** Música some e fica o vento (BGS), *Tint Screen*, som exclusivo de batida, balões nos personagens, *Flash*, *Shake* e pista destacada no Diário. O texto é curto e nunca confirma a origem do item.
+
+### Resgate da Vila
+* Um obstáculo para cada perícia favorecida pelo fóssil: *Atletismo*, *Furtividade*, *Arcanismo* e *Percepção*.
+* Cada obstáculo oferece ao menos 2 abordagens e a falha cobra um preço sem travar o progresso.
+* Proposta (N-10): agrupar em duas decisões de resgate, em pares; exemplos de alternativas e custos a definir.
+
+### Confronto com o Sargento
+* Vencer não salva a vila; apenas abre o caminho até a nau-voadora.
+* Proposta (N-11): antes da luta, o Sargento oferece suborno (poupar sobreviventes e pagar) em troca dos itens; recusar, fingir aceitar ou aceitar leva à luta com custos diferentes.
+* Proposta (N-12): quem explora com atenção descobre um ferimento antigo do Sargento (vantagem na luta) ou um atalho até a nau-voadora.
 
 ---
 
@@ -38,7 +62,7 @@
 ---
 
 ## 3. Matriz Balanceada de 12 Perícias (3 por Atributo)
-As perícias são divididas simetricamente entre os 4 atributos principais para impedir que um único personagem ou grupo incompleto domine todas as áreas. O bônus de qualquer perícia é calculado nativamente como **`Atributo / 5`** (arredondado para baixo pelo MZ).
+As perícias são divididas simetricamente entre os 4 atributos principais para impedir que um único personagem ou grupo incompleto domine todas as áreas. O bônus de qualquer perícia é calculado nativamente como **`Atributo / 5`** (arredondado para baixo pelo MZ). Na alfa, o fóssil soma um bônus extra em 4 perícias (seção 1).
 
 ### Bloco 1: Força / Ataque Físico (`ATK`) — *Afinidade: Guerreiro*
 1. **Atletismo (Exploração):** Empurrar pilares pesados, arrombar portas emperradas, erguer grades e escalar obstáculos físicos.

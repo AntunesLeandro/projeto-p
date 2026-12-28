@@ -8,6 +8,10 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ## [Unreleased]
 
 ### Adicionado
+- **`docs/09_ENREDO_e_personagens.md`:** Enredo e personagens, com aviso de *spoilers* e de tema sensível.
+- **`docs/08`:** História dos dragões, Guerreira Mártir e Ordem Secreta, Império, geografia, clima e camadas de verdade.
+- **Alfa (`docs/06`):** Itens buscados, fóssil, resgate da vila e Sargento como chefe.
+- **Pendências:** V-10 a V-14, N-06 a N-13 e A-14 a A-19.
 - **Localização:** Alfa ao menos em inglês; tradução para pt-BR em estudo (`PENDENCIAS.md` A-12).
 - **Pendências:** V-09, A-12 e A-13.
 - **`game/data/`:** Inclusão dos dados do projeto RPG Maker MZ (`*.json`), ainda majoritariamente no padrão da engine.
@@ -18,6 +22,9 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 - **Taxonomia:** Reservada a switch `0006: SW_Local_Sabotage`.
 
 ### Alterado
+- **Roteiro da alfa (`docs/03`, `04`, `06`):** Início na ilha, destruição da vila e partida em nau-voadora.
+- **`docs/05`:** Mapas da vila, da vila atacada e do fundo das ruínas renomeados ou adicionados.
+- **Terminologia (`docs/04`, `08`, `README.md`):** "Aeronave" passa a "nau-voadora".
 - **Idioma técnico:** Taxonomia (Switches, Variables, Common Events, mapas e placeholders) e nomes de elementos passam para inglês (`docs/05` a `08`).
 - **Companheiros:** 4 disponíveis na alfa (um por arquétipo), grupo de no máximo 4 (`docs/05`, `06`, `07`, `README.md`, N-05).
 - **Sistema de batalha (`game/data`):** *Side-View* ativado.
