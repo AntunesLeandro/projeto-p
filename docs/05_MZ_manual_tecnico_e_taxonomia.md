@@ -36,12 +36,23 @@ Na caixa **Damage Formula** (Fórmula de Dano) do Banco de Dados do MZ, utilizar
 * **Atributos:** `.hp`, `.mp`, `.tp`, `.mhp`, `.mmp`, `.atk`, `.def`, `.mat`, `.mdf`, `.agi`, `.luk`.
 * **Fórmulas Ternárias para Combos Elementais / Estados:**
   * Sintaxe: `b.isStateAffected(ID_ESTADO) ? (FORMULA_COMBO) : (FORMULA_NORMAL)`
-  * *Exemplo ilustrativo (Fogo em alvo Coberto de Óleo, Estado 15). Estados e IDs em aberto, ver `PENDENCIAS.md` A-01 e A-02:* `b.isStateAffected(15) ? (a.mat * 4 - b.mdf * 1.5) * 1.8 : (a.mat * 4 - b.mdf * 1.5)`
+  * *Exemplo (Fogo em alvo Coberto de Óleo):* `b.isStateAffected(ID_ESTADO_OLEO) ? (a.mat * 4 - b.mdf * 1.5) * 1.8 : (a.mat * 4 - b.mdf * 1.5)`
+  * **IDs de Estados não definidos:** enquanto a lista completa de Estados não for definida (`PENDENCIAS.md` A-01 e A-02), não há IDs definitivos. Qualquer Estado ou ID de Estado citado na documentação é apenas sugestão ou exemplo. Substituir `ID_ESTADO_OLEO` pelo número real ao implementar.
   * Para remover o estado após o combo, adicionar o efeito nativo *Remove State* na aba *Effects* da habilidade.
 
 ---
 
+### Tipos de Dano (Elementos)
+* Criados em *Database > Types > Elements*: **Cortante**, **Perfurante** e **Concussão**.
+* Cada arma recebe seu tipo pela Trait *Attack Element*, no lugar de *Physical*. Se a arma mantiver os dois, o MZ usa o que causar mais dano no alvo.
+* IDs: `10` Cortante, `11` Perfurante, `12` Concussão (máximo de elementos: `12`).
+* A lista de armas da alfa ainda não foi definida (`PENDENCIAS.md` A-10).
+
+---
+
 ## 4. Taxonomia Padrão e Reserva de IDs (Banco de Dados)
+Os blocos abaixo são reservas. Switches, Variables e Common Events são nomeados e criados aos poucos, conforme cada sistema for implementado; a lista final da alfa ainda está em aberto.
+
 Para evitar conflitos ao expandir da alfa (1h30) para o jogo completo, todo ID criado deve seguir rigorosamente estes blocos e prefixos (sem acentos ou espaços em nomes técnicos):
 
 ### Switches Globais (`0001 - 0200`)

@@ -8,11 +8,20 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ## [Unreleased]
 
 ### Adicionado
+- **`game/data/`:** Inclusão dos dados do projeto RPG Maker MZ (`*.json`), ainda majoritariamente no padrão da engine.
+- **Tipos de dano:** *Cortante*, *Perfurante* e *Concussão* definidos como Tipos de Elementos, IDs `10` a `12` (`docs/02`, `05`, `07`).
+- **Pendências:** Novos itens V-06 a V-08, N-05 e A-09 a A-11.
 - **`PENDENCIAS.md`:** Registro de decisões validadas, não validadas e em aberto.
 - **Protagonista:** Criado no início do jogo (classe, atributos e perícias); grupo de no máximo 4, com até 3 companheiros.
 - **Taxonomia:** Reservada a switch `0006: SW_Sabotagem_Local`.
 
 ### Alterado
+- **Sistema de batalha (`game/data`):** *Side-View* ativado.
+- **Grupo inicial (`game/data`):** Apenas o protagonista.
+- **Armas e atores (`game/data`):** Tipos de dano aplicados às armas padrão (validação final pendente); atores com classes e equipamentos iniciais atualizados.
+- **`docs/05` e `06`:** Classes delimitadas à alfa; Switches, Variables e Common Events passam a ser criados de forma incremental.
+- **`docs/05`:** Removido o ID de Estado `15` do exemplo; IDs de Estados são apenas sugestões até a lista ser definida.
+- **`docs/01` e `02`:** Estados citados marcados como exemplos; corrigida a contagem de decisões por turno.
 - **`.gitignore`:** `game/data/*.json` passa a ser versionado; o restante de `game/` continua local.
 - **`LICENSE.md`:** Delimitado o alcance da CC BY-NC 4.0 sobre `game/data`.
 - **`docs/02`, `05`, `06`, `07`:** Grupo e protagonista atualizados; Estados, combos e variância de dano marcados como em aberto.

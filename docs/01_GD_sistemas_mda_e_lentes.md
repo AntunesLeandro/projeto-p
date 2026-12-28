@@ -30,7 +30,7 @@ Sempre que uma nova *quest*, mapa, receita de *crafting* ou encontro for projeta
 
 ## 3. Jogabilidade Significativa (*Meaningful Play* — Salen & Zimmerman)
 Para que uma decisão seja significativa, ela precisa cumprir dois critérios:
-1. **Discernibilidade (Clareza):** O jogador entende o que sua ação causou imediatamente (ex: o inimigo ficou *Encharcado*, o guarda mudou de atitude, o gasto de suprimentos avançou o ciclo de Dia para Noite).
+1. **Discernibilidade (Clareza):** O jogador entende o que sua ação causou imediatamente (ex: o inimigo ficou *Encharcado* (Estado de exemplo, ver `PENDENCIAS.md` A-01), o guarda mudou de atitude, o gasto de suprimentos avançou o ciclo de Dia para Noite).
 2. **Integração (Consequência Sistêmica):** A ação afeta o estado futuro do jogo (ex: variáveis de reputação local, afinidade de companheiros, desbloqueio de rotas alternativas).
 
 *Aplicação no Projeto P:* Nenhuma escolha de diálogo ou perícia de campo deve ser cosmética. Mesmo uma falha deve alterar o estado narrativo ou tático (*Fail Forward*).
@@ -55,5 +55,5 @@ Mesmo sem plugins gráficos, a resposta sensorial determina a qualidade percebid
 
 ## 6. Disciplina de Escopo e Produção (Derek Yu — *Spelunky*)
 * **Polir o básico antes de expandir:** É melhor ter uma alfa de **1h30** com 4 arquétipos bem definidos, 1 masmorra memorável e sistemas integrados do que um mapa gigante vazio e inacabado.
-* **Sistemas Emergentes Simples:** Priorizar mecânicas pequenas que conversam entre si (ex: *Clima de Chuva* + *Magia de Raio* + *Estado Encharcado*) em vez de criar subsistemas isolados que só funcionam em um único lugar.
+* **Sistemas Emergentes Simples:** Priorizar mecânicas pequenas que conversam entre si (ex: *Clima de Chuva* + *Magia de Raio* + *Estado Encharcado*, exemplo ainda não definido, ver `PENDENCIAS.md` A-01) em vez de criar subsistemas isolados que só funcionam em um único lugar.
 * **Regra de Corte:** Se uma ideia exige gambiarras instáveis de eventos ou ameaça o prazo da alfa, simplifique-a para a solução nativa mais elegante.

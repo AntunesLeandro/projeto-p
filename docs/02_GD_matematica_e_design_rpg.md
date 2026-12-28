@@ -23,7 +23,8 @@ O balanceamento em RPGs deve ser intencional, previsível e livre de *grinding* 
 
 ## 2. Design Sistêmico e Escolhas Táticas (*Designing Games* — Tynan Sylvester)
 * **Anti-Estratégia Dominante:** Se apertar "Atacar" com os 4 personagens for sempre a opção mais eficiente, o sistema de combate falhou.
-* **Economia de Ações e Turnos:** Como o combate é *Turn-Based* clássico com até 4 personagens, cada turno do jogador é um pacote de 4 decisões. Os inimigos devem ter pontos fortes e fracos que exijam **preparação antes do dano**:
+* **Economia de Ações e Turnos:** Como o combate é *Turn-Based* clássico com até 4 personagens, cada turno do jogador é um pacote de até 4 decisões. Os inimigos devem ter pontos fortes e fracos que exijam **preparação antes do dano**:
+  * **Tipos de dano das armas:** *Cortante*, *Perfurante* e *Concussão*, criados como Tipos de Elementos. Fraquezas e resistências (*Element Rate*) devem variar entre inimigos para que a escolha da arma importe. A lista de armas da alfa está em aberto (`PENDENCIAS.md` A-10).
   * *Exemplo de ciclo tático (ilustrativo; estados em aberto, ver `PENDENCIAS.md` A-01):* Turno 1: Ladino aplica *Veneno* ou *Cegueira* / Arqueiro aplica *Óleo* -> Turno 2: Mago detona com *Fogo* (combo elemental) / Guerreiro executa golpe pesado aproveitando a defesa reduzida.
 * **Estados (*States*) Significativos:** Buffs e debuffs devem ter impacto alto e duração curta (2 a 4 turnos) para que valha a pena gastar um turno aplicando-os em vez de causar dano direto.
 

@@ -13,6 +13,9 @@ O combate do **Projeto P** utiliza o sistema *Turn-Based* clássico nativo do MZ
   * **Contato Pelas Costas:** Ativa `SW_Ataque_Pelas_Costas = ON`. No Turno 0 da batalha, aplica o estado **Desprevenido** nos inimigos (reduzindo evasão/defesa no Turno 1) e toca som/animação de impacto.
   * **Contato Frontal (Inimigo alertado):** Combate padrão.
 
+### Tipos de Dano de Armas
+* **Cortante**, **Perfurante** e **Concussão** são Tipos de Elementos aplicados às armas (ver doc 05).
+
 ### Combos Elementais e Superfícies (Estilo *Divinity: Original Sin 2*)
 > **Em aberto:** a lista final de Estados e combos não foi decidida (`PENDENCIAS.md` A-01). Os itens abaixo são exemplos de referência.
 

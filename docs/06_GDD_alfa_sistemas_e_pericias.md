@@ -16,7 +16,7 @@
 ## 2. Grupo (Party), Arquétipos e Ficha Base de Personagem
 * **Tamanho do Grupo:** No máximo **4 personagens**: o **protagonista** + até **3 companheiros** recrutados gradualmente.
 * **Protagonista:** Criado no início do jogo, com classe, atributos e perícias escolhidos pelo jogador (método em aberto, ver `PENDENCIAS.md` A-04 e A-05).
-* **Arquétipos (classes disponíveis):**
+* **Arquétipos (classes disponíveis na alfa):** O total de classes do jogo completo está em aberto (`PENDENCIAS.md` A-11); o banco de dados pode conter classes além destas.
   1. **Guerreiro (1 ou 2 Mãos):** Vanguarda física, controle de espaço, quebra de bloqueios e manutenção de armas.
   2. **Mago:** Controle elemental, manipulação arcana do cenário, leitura de textos antigos e encantamentos.
   3. **Ladino:** Infiltração, furtividade, desarme de armadilhas, ataque pelas costas e alquimia.
